@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长春市 · 城市地下管网数字孪生</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23101822' stroke='%23f2c14e' stroke-width='2'/%3E%3Cpath d='M14 30c5-1 9-4 11-9 1.5 4 4 7 9 9M24 11v9M20.5 15.5h7' fill='none' stroke='%23f2c14e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pipes-view loading">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0c0 5 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h5a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="m10 21 2-6-3-3 2-5 4 3 3 1"/><path d="m12 15 4 6"/><path d="m8 11-3 3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+  <symbol id="i-twin" viewBox="0 0 24 24"><path d="M4 20V9l6-4v15M10 20V5l6 4v11M16 20v-7l4 2v5"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 8h7a3 3 0 0 1 3 3v5h8"/><path d="M3 5v6M21 13v6"/><circle cx="13" cy="11" r="1.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/><circle cx="12" cy="3" r="1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-stele" viewBox="0 0 24 24"><path d="M9 21h6M10 21V9l2-5 2 5v12M7 21h10"/><path d="m12 2 .6 1.8L14 4l-1.4.7L12 6l-.6-1.3L10 4l1.4-.2L12 2Z"/></symbol>
+  <symbol id="i-palace" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7H3Z"/><path d="M5 11v9M9 11v9M15 11v9M19 11v9M3 20h18M7 8h10"/></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V8M20 21V8M2 8h20M6 8V5h12v3M9 21v-7h6v7"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 24 24"><path d="M4 21V8h16v13M8 21V11M16 21V11M12 21v-6h0M3 8h18M12 3v5"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M9 21V8l3-5 3 5v13M7 21h10M10 12h4M10 16h4M12 3v2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-mall" viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9h18M5 9v11h14V9M9 20v-6h6v6"/></symbol>
+  <symbol id="i-expo" viewBox="0 0 24 24"><path d="M3 20V10a9 9 0 0 1 18 0v10M3 20h18M8 20v-9a4 4 0 0 1 8 0v9"/></symbol>
+  <symbol id="i-stadium" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6"/><path d="M3 12v3c0 3.3 4 6 9 6s9-2.7 9-6v-3"/></symbol>
+  <symbol id="i-sculpt" viewBox="0 0 24 24"><path d="M5 21h14M8 21v-5c-2-2-2-5 0-7s5-2 7 0 2 5 0 7v5"/><circle cx="12" cy="6" r="2.5"/></symbol>
+  <symbol id="i-lake" viewBox="0 0 24 24"><path d="M3 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M3 19c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M7 11 12 4l5 7"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 3 6 9h-3l4 6H5l4-6H6l6-9Z"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3 0 6 .5 9 2 3-1.5 6-2 9-2v14c-3 0-6 .5-9 2-3-1.5-6-2-9-2V5Z"/><path d="M12 7v14"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10h14v11M9 21v-6h6v6M12 3v7M12 3l5 2-5 2"/></symbol>
+  <symbol id="i-civic" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5H3ZM4 21h16M6 9v9M10 9v9M14 9v9M18 9v9M3 21h18"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16V11l2-5h12l2 5v5M4 16h16v3h-3v-2H7v2H4v-3ZM6 11h12"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9h12v12M3 9h18M5 9 12 4l7 5M9 21v-6h6v6"/><path d="M12 2v2"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><path d="M5 21V10l7-5 7 5v11M9 21v-7h6v7M12 2v4M10 4h4M3 21h18"/></symbol>
+</svg>
+
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+<div class="screen-shade"></div>
+
+<header class="topbar glass">
+  <div class="brand">
+    <span class="brand-logo">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="24" r="17.2" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/><path d="M14 30c5-1 9-4 11-9 1.5 4 4 7 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 11v9M20.5 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="34" r="1.6" fill="currentColor"/></svg>
+    </span>
+    <div class="brand-txt"><b>长春市</b><span>城市地下管网数字孪生</span></div>
+  </div>
+  <nav class="modes" id="modeNav">
+    <button data-view="pipes" class="on">管网总览</button>
+    <button data-view="atlas">城市风貌</button>
+    <button data-view="ops">运营看板</button>
+  </nav>
+  <div class="top-tools">
+    <button class="search-pill" id="btnSearch"><svg class="ico"><use href="#i-search"/></svg><span>搜索管段、场站、道路、地标</span><kbd>/</kbd></button>
+    <div class="seg weather-seg" id="weatherSeg">
+      <button data-w="clear" class="on">晴</button><button data-w="rain">雨</button><button data-w="fog">雾</button><button data-w="snow">雪</button>
+    </div>
+    <div class="time-ctl"><span id="clock">15:30</span><input id="timeSlider" type="range" min="5" max="22" step="0.05" value="15.5" aria-label="时间"><span id="sunAlt">☀ --°</span></div>
+    <div class="seg dn-seg" id="dayNight"><button data-t="15.5" class="on">白天</button><button data-t="20">夜景</button></div>
+    <button class="tool-btn" id="btnMeasure" title="测距 (M)"><svg class="ico"><use href="#i-ruler"/></svg></button>
+    <div class="zoom-ctl"><button id="btnZoomIn" title="放大">+</button><button id="btnZoomOut" title="缩小">−</button></div>
+    <button class="tool-btn" id="btnFull" title="全屏 (F)"><svg class="ico"><use href="#i-full"/></svg></button>
+    <button class="tool-btn" id="btnHelp" title="快捷键与数据说明"><svg class="ico"><use href="#i-help"/></svg></button>
+  </div>
+</header>
+
+<nav id="topicNav" class="topic-nav glass">
+  <span class="tn-label">专题</span>
+  <button data-topic="gas"><i style="background:#ffcc33"></i>燃气管网泄漏监测</button>
+  <button data-topic="water"><i style="background:#3fa9ff"></i>供水管网漏损控制</button>
+  <button data-topic="drain"><i style="background:#2ec4b6"></i>排水管网效能诊断</button>
+</nav>
+
+<div id="searchBox" class="search-box glass">
+  <div class="sb-input"><svg class="ico"><use href="#i-search"/></svg><input id="searchInput" placeholder="搜索 27 组地标、地下管段、场站、道路…" autocomplete="off"><button id="searchClose">ESC</button></div>
+  <div id="searchResults" class="sb-results"></div>
+</div>
+
+<div id="hoverTip" class="hover-tip"></div>
+<div id="measureTip" class="measure-tip glass"></div>
+
+<section id="atlasStory" class="atlas-story glass">
+  <div class="as-zone"><span id="asZone">人民广场</span><span id="asCount">01 / 27</span></div>
+  <h1 id="asName">苏军烈士纪念塔</h1>
+  <p id="asDesc"></p>
+  <div class="as-tags" id="asTags"></div>
+  <div class="as-actions">
+    <button id="asDetail" class="btn-gold">点位资料</button>
+    <button id="asOrbit" class="btn-ghost">环绕观察</button>
+    <button id="asPipe" class="btn-ghost">周边管网</button>
+  </div>
+</section>
+
+<div id="atlasStops" class="atlas-stops">
+  <div class="stops-head"><span>地标导览</span><em>27 组精模 · 点击切换</em><div class="stops-nav"><button id="stopPrev">‹</button><button id="stopNext">›</button></div></div>
+  <div class="stops-scroll" id="stopsScroll"></div>
+</div>
+
+<div id="minimap" class="minimap glass">
+  <div class="mm-head"><span>空间定位</span><em>长春市中心城区</em></div>
+  <div class="mm-canvas"><canvas class="mm-base"></canvas><canvas class="mm-ov"></canvas></div>
+  <div class="mm-foot"><span id="mmCoord">125.318°E · 43.884°N</span><span>点击跳转</span></div>
+</div>
+
+<div id="legend" class="legend glass"></div>
+<aside id="pipeLayers" class="pipe-layers glass"></aside>
+
+<div id="dock" class="dock glass">
+  <button data-act="home"><svg class="ico"><use href="#i-home"/></svg><span>全景</span><kbd>H</kbd></button>
+  <button data-act="pipes" class="on"><svg class="ico"><use href="#i-pipe"/></svg><span>管网</span><kbd>U</kbd></button>
+  <button data-act="route"><svg class="ico"><use href="#i-route"/></svg><span>巡线</span><kbd>R</kbd></button>
+  <button data-act="layers"><svg class="ico"><use href="#i-layers"/></svg><span>图层</span><kbd>L</kbd></button>
+  <i class="dock-div"></i>
+  <button data-act="pois"><svg class="ico"><use href="#i-pin"/></svg><span>地标</span><kbd>P</kbd></button>
+  <button data-act="walk"><svg class="ico"><use href="#i-walk"/></svg><span>漫步</span><kbd>W</kbd></button>
+  <button data-act="solar"><svg class="ico"><use href="#i-sun2"/></svg><span>日照</span><kbd>S</kbd></button>
+  <button data-act="clay"><svg class="ico"><use href="#i-cube"/></svg><span>白膜</span><kbd>B</kbd></button>
+  <button data-act="twin"><svg class="ico"><use href="#i-twin"/></svg><span>孪生</span><kbd>G</kbd></button>
+  <i class="dock-div"></i>
+  <button data-act="demo" class="dock-gold"><svg class="ico"><use href="#i-play"/></svg><span>演示</span><kbd>T</kbd></button>
+  <button data-act="agent"><svg class="ico"><use href="#i-bot"/></svg><span>智能体</span><kbd>A</kbd></button>
+</div>
+
+<!-- 运营看板 -->
+<div id="ops" class="ops">
+  <aside class="col col-l">
+    <div class="card glass">
+      <div class="card-h"><h3>风险管段 TOP 6</h3><em>风险评分 · 演示</em></div>
+      <div id="hotList" class="bars"></div>
+    </div>
+    <div class="card glass">
+      <div class="card-h"><h3>管网材质结构</h3><em>管材占比 · 演示</em></div>
+      <div class="donut-wrap"><canvas id="ageDonut" width="200" height="200"></canvas><div id="ageLegend" class="donut-legend"></div></div>
+    </div>
+    <div class="card glass">
+      <div class="card-h"><h3>重点场站运行负荷</h3><em>负荷率 · 状态 · 演示</em></div>
+      <div id="spotList" class="spot-list"></div>
+    </div>
+  </aside>
+  <aside class="col col-r">
+    <div class="card glass cctv-card">
+      <div class="card-h"><h3>视频监控</h3><em><i class="rec-dot"></i>管道 CCTV · 实时渲染</em></div>
+      <div class="mini-cctv"><canvas id="miniCctv"></canvas><div class="mc-top"><span>CAM-WS0332</span><span>人民大街</span></div><div class="mc-bot"><span>DN800 · 污水</span><button id="openCctv">进入鹰眼 →</button></div></div>
+    </div>
+    <div class="card glass">
+      <div class="card-h"><h3>管网运行监测</h3><em>物联感知 · 模拟</em></div>
+      <div id="envGrid" class="env-grid"></div>
+    </div>
+    <div class="card glass">
+      <div class="card-h"><h3>管网供排负荷</h3><em id="trafficNow">-- 实时</em></div>
+      <div id="trafficGrid" class="traffic-grid"></div>
+    </div>
+    <div class="card glass">
+      <div class="card-h"><h3>管网规则与告警</h3><em id="alertCount">-- 条</em></div>
+      <div id="alertList" class="alert-list"></div>
+    </div>
+    <div class="card glass twin-card">
+      <div class="card-h"><h3>管网感知中枢</h3><em>实时上报 · 模拟</em></div>
+      <div id="twinFeed" class="twin-feed"></div>
+    </div>
+  </aside>
+  <div class="kpi-bar glass">
+    <div class="kpi-main">
+      <div class="kpi-label">管网总里程 <em>规划</em></div>
+      <div class="kpi-num"><b id="kpiPop">0</b><span>km</span></div>
+      <div class="kpi-sub"><span>管网健康度 <b id="kpiLoad">0%</b></span><i class="mini-bar"><u id="kpiLoadBar"></u></i></div>
+    </div>
+    <div class="kpi-items">
+      <div><span>今日供水</span><b id="kpiWater">0</b><em>万 m³</em></div>
+      <div><span>燃气日供</span><b id="kpiGas">0</b><em>万 Nm³</em></div>
+      <div><span>污水处理</span><b id="kpiSewage">0</b><em>万 m³</em></div>
+      <div><span>管网在线率</span><b id="kpiOnline">0</b><em>%</em></div>
+    </div>
+    <div class="kpi-chart">
+      <div class="kc-head"><span>管网运行负荷曲线</span><i class="lg-today">今日</i><i class="lg-pred">预测</i><i class="lg-yest">昨日</i><i class="lg-warn">预警线</i></div>
+      <canvas id="loadChart" width="660" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- 三大专题（燃气泄漏监测 / 供水漏损控制 / 排水效能诊断） -->
+<div id="topicView" class="ops topic-view"></div>
+
+<aside id="detailPanel" class="panel glass"></aside>
+<aside id="pipePanel" class="panel glass"></aside>
+<aside id="bizPanel" class="biz-panel glass"></aside>
+<div id="popPanel" class="pop glass"></div>
+
+<aside id="chatPanel" class="chat glass">
+  <div class="chat-h"><div><b>管网智能体 · 小春</b><span>地下管网专题 · 空间真实 · 指标模拟</span></div><button id="chatClose"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="问问这座城市，例如：现在哪条管线有预警？" autocomplete="off"><button>发送</button></form>
+</aside>
+
+<div id="sunPanel" class="sun-panel glass">
+  <div class="sp-head"><div><b>日照分析</b><span>真实太阳轨迹 · 建筑遮挡计算</span></div><button id="sunClose"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="sp-row"><label for="sunDate">分析日期</label><input type="date" id="sunDate"></div>
+  <div class="sp-stats" id="sunStats"></div>
+  <div class="sp-legend"><span>0h</span><i class="sun-ramp"></i><span>10h+</span></div>
+  <p class="sp-note">按长春经纬度（43.86°N，125.35°E）逐 20 分钟计算太阳高度角与方位角，对 180×180 高度栅格做遮挡射线步进，得到每栋建筑的日照时长并着色。</p>
+</div>
+
+<div id="walkHud" class="walk-hud glass">
+  <div class="wh-top"><span class="wh-street">人民大街 · 街道漫步</span><span id="walkSpeed">0 km/h</span></div>
+  <div class="wh-bar"><i id="walkBar"></i></div>
+  <div class="wh-hint" id="walkHint">W 加速 · S 减速 · A/D 横移 · 鼠标拖动视角 · Esc 退出</div>
+  <div class="wh-actions"><button id="walkHome" class="wh-btn gold"><svg class="ico"><use href="#i-home"/></svg>返回总览</button><button id="walkExit" class="wh-btn"><svg class="ico"><use href="#i-close"/></svg>退出漫步</button></div>
+</div>
+
+<div id="demoCap" class="demo-cap"><span id="dcStep">01 / 08</span><p id="dcText"></p><div class="dc-bar"><i id="dcBar"></i></div></div>
+
+<div id="toast" class="toast"></div>
+
+<!-- 管道鹰眼 / CCTV / QV 全屏视图 -->
+<div id="pipeView" class="pipe-view">
+  <div class="pv-top">
+    <div class="pv-brand"><span class="pv-rec"><i></i>REC</span><b class="pv-title"></b><span class="pv-sub"></span></div>
+    <div class="pv-top-r">
+      <span class="pv-cam">CAM</span><span class="pv-badge"></span>
+      <div class="seg pv-modes"><button class="pv-mode on" data-mode="cctv">CCTV 管道内窥</button><button class="pv-mode" data-mode="qv">QV 潜望镜</button></div>
+      <button class="pv-close">✕ 退出鹰眼</button>
+    </div>
+  </div>
+  <div class="pv-main">
+    <div class="pv-stage"><canvas class="pv-canvas"></canvas><div class="pv-tip">第一视角 · 管道鹰眼检查 · 画面为程序化演示渲染</div></div>
+    <aside class="pv-side">
+      <div class="pv-sec"><h4>AI 缺陷识别</h4><div class="pv-defects"></div></div>
+      <div class="pv-sec"><h4>运行参数</h4><div class="pv-kv"></div></div>
+      <div class="pv-sec"><h4>上下游拓扑</h4><div class="pv-chain"></div></div>
+      <div class="pv-sec"><h4>管段档案</h4><div class="pv-meta"></div></div>
+    </aside>
+  </div>
+  <div class="pv-bottom">
+    <button class="pv-play">暂停</button>
+    <div class="pv-speed-wrap"><span>速度</span><button class="pv-speed on" data-speed="1">1×</button><button class="pv-speed" data-speed="2">2×</button><button class="pv-speed" data-speed="4">4×</button></div>
+    <input class="pv-scrub" type="range" min="0" max="1000" value="0" aria-label="检测进度">
+    <span class="pv-dist">0.0 / 0.0 m</span>
+    <button class="pv-snap">抓拍</button>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-logo"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55"/><path d="M14 30c5-1 9-4 11-9 1.5 4 4 7 9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M24 11v9M20.5 15.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="34" r="1.5" fill="currentColor"/></svg></div>
+    <h2>长春市 · 城市地下管网数字孪生</h2>
+    <p id="ldText">正在加载城市底座与地下管网…</p>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-meta"><span>OSM 城市底座</span><span>SRTM 实测高程</span><span>四类地下管网</span><span>管网专项规划指标</span></div>
+  </div>
+</div>
+
+<script src="js/data/city.js"></script>
+<script src="js/data/landmarks.js"></script>
+<script src="js/data/pipelines.js"></script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js" } }</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
